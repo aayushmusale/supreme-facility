@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Sectors We Serve",
   description:
-    "Supreme Facility Management serves IT/ITES, engineering, automotive, healthcare, hospitality, public sector, education, logistics, retail, e-commerce, commercial buildings and corporate parks.",
+    "Facility management for IT/ITES, engineering, automotive, healthcare, hospitality, public sector, education, logistics, retail and commercial buildings.",
   path: "/sectors/",
 });
 

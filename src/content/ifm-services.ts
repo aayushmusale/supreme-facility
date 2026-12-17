@@ -214,7 +214,7 @@ export const ifmPages: ServicePage[] = [
     seo: {
       title: "Specialized Facility Services and Customized Solutions in India",
       description:
-        "Specialized services tailored to your business, including disinfection and sanitization, pest control and deep cleaning, delivered to high standards of quality and reliability.",
+        "Specialized services tailored to your business: disinfection and sanitization, pest control and deep cleaning, delivered to high standards.",
     },
     title: "Specialized services, tailored to your needs",
     lead: "Disinfection, pest control and deep cleaning from a team you can trust.",

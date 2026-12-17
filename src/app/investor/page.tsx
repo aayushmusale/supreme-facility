@@ -1,6 +1,7 @@
+import type { ReactNode } from "react";
 import { Mail, Phone } from "lucide-react";
 import { DocumentLibrary } from "@/components/investor/document-library";
-import { InvestorSectionNav } from "@/components/investor/section-nav";
+import { InvestorChips, InvestorRail } from "@/components/investor/section-nav";
 import { SimpleDocList } from "@/components/investor/simple-doc-list";
 import { PageHero } from "@/components/page/page-hero";
 import {
@@ -23,11 +24,24 @@ export const metadata = pageMetadata({
   path: "/investor/",
 });
 
-const sectionHeading = "font-display text-[clamp(1.9rem,3.4vw,2.75rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance";
+const sectionHeading = "font-display text-[clamp(1.75rem,3vw,2.4rem)] leading-[1.1] font-semibold tracking-[-0.03em] text-balance";
+
+/** One section of the page: heading, optional one-line intro, then the content. Sections are separated by a hairline. */
+function Section({ id, title, intro, children }: { id: string; title: string; intro?: string; children: ReactNode }) {
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-28 py-12 first:pt-0 last:pb-0 md:py-16 md:first:pt-0">
+      <h2 id={`${id}-title`} className={sectionHeading}>
+        {title}
+      </h2>
+      {intro && <p className="mt-3 max-w-[65ch] text-pretty text-muted">{intro}</p>}
+      <div className="mt-8">{children}</div>
+    </section>
+  );
+}
 
 function ContactCard({ contact }: { contact: { heading: string; name: string; role?: string; contactPerson?: string; phone: string; email: string } }) {
   return (
-    <div className="rounded-3xl border border-line bg-white p-7">
+    <div className="rounded-2xl border border-line bg-white p-6">
       <p className="text-sm font-medium text-muted">{contact.heading}</p>
       <p className="mt-2 font-display text-xl font-semibold">{contact.name}</p>
       {contact.role && <p className="mt-1 text-ink">{contact.role}</p>}
@@ -37,8 +51,8 @@ function ContactCard({ contact }: { contact: { heading: string; name: string; ro
           <Phone aria-hidden className="size-4 text-brand-700" />
           {contact.phone}
         </a>
-        <a href={`mailto:${contact.email}`} className="flex items-center gap-2 hover:text-brand-700">
-          <Mail aria-hidden className="size-4 text-brand-700" />
+        <a href={`mailto:${contact.email}`} className="flex items-center gap-2 break-all hover:text-brand-700">
+          <Mail aria-hidden className="size-4 shrink-0 text-brand-700" />
           {contact.email}
         </a>
       </div>
@@ -55,130 +69,86 @@ export default function InvestorPage() {
         lead="Transparent, accurate information for shareholders, analysts and other stakeholders."
         showActions={false}
       />
-      {/* <InvestorSectionNav /> */}
+      <InvestorChips />
 
-      <section id="ipo" aria-labelledby="ipo-title" className="scroll-mt-40 bg-stone py-16 md:py-24">
-        <div className="container-page">
-          <h2 id="ipo-title" className={sectionHeading}>
-            Initial Public Offer
-          </h2>
-          <div className="mt-8">
+      <div className="container-page py-12 md:py-16 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-14">
+        <aside className="hidden lg:block">
+          <InvestorRail contactEmail={investorContacts.companySecretary.email} />
+        </aside>
+
+        <div className="min-w-0 divide-y divide-line">
+          <Section id="ipo" title="Initial Public Offer">
             <SimpleDocList docs={ipoDocs} />
-          </div>
-        </div>
-      </section>
+          </Section>
 
-      <section id="policies" aria-labelledby="policies-title" className="scroll-mt-40 py-16 md:py-24">
-        <div className="container-page">
-          <h2 id="policies-title" className={sectionHeading}>
-            Policies
-          </h2>
-          <div className="mt-8">
+          <Section id="policies" title="Policies">
             <SimpleDocList docs={policyDocs} />
-          </div>
-        </div>
-      </section>
+          </Section>
 
-      <section id="investor-contacts" aria-labelledby="contacts-title" className="scroll-mt-40 bg-stone py-16 md:py-24">
-        <div className="container-page">
-          <h2 id="contacts-title" className={sectionHeading}>
-            Investor Contacts
-          </h2>
-          <p className="mt-3 max-w-2xl text-muted">
-            The same contacts handle grievance redressal under Regulation 46 of the SEBI (LODR) Regulations.
-          </p>
-          <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2">
-            <ContactCard contact={investorContacts.companySecretary} />
-            <ContactCard contact={investorContacts.registrar} />
-          </div>
-        </div>
-      </section>
+          <Section
+            id="investor-contacts"
+            title="Investor Contacts"
+            intro="The same contacts handle grievance redressal under Regulation 46 of the SEBI (LODR) Regulations."
+          >
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2">
+              <ContactCard contact={investorContacts.companySecretary} />
+              <ContactCard contact={investorContacts.registrar} />
+            </div>
+          </Section>
 
-      <section id="board" aria-labelledby="board-title" className="scroll-mt-40 py-16 md:py-24">
-        <div className="container-page">
-          <h2 id="board-title" className={sectionHeading}>
-            Board of Directors and Committees
-          </h2>
+          <Section id="board" title="Board of Directors and Committees">
+            <h3 className="font-display text-xl font-semibold">Board of Directors</h3>
+            <ul className="mt-4 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
+              {boardOfDirectors.map((member) => (
+                <li
+                  key={member.din}
+                  className="grid gap-x-6 gap-y-0.5 px-4 py-3.5 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_7rem] sm:items-baseline sm:px-5"
+                >
+                  <p className="font-medium">{member.name}</p>
+                  <p className="text-ink">{member.designation}</p>
+                  <p className="text-sm text-muted tabular-nums sm:text-right">DIN {member.din}</p>
+                </li>
+              ))}
+            </ul>
 
-          <div className="mt-8 overflow-x-auto rounded-2xl border border-line bg-white">
-            <table className="w-full min-w-[32rem] text-left text-sm">
-              <caption className="sr-only">Composition of the Board of Directors</caption>
-              <thead>
-                <tr className="border-b border-line bg-black/[0.04] text-muted">
-                  <th scope="col" className="px-4 py-3 font-medium">
-                    Name
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-medium">
-                    DIN
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-medium">
-                    Designation
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {boardOfDirectors.map((member) => (
-                  <tr key={member.din} className="border-b border-line last:border-0">
-                    <td className="px-4 py-3 font-medium">{member.name}</td>
-                    <td className="px-4 py-3 text-muted">{member.din}</td>
-                    <td className="px-4 py-3">{member.designation}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-2">
-            {committees.map((committee) => (
-              <div key={committee.name} className="overflow-x-auto rounded-2xl border border-line bg-white">
-                <p className="border-b border-line px-4 py-3 font-display font-semibold">{committee.name}</p>
-                <table className="w-full min-w-[26rem] text-left text-sm">
-                  <caption className="sr-only">Composition of the {committee.name}</caption>
-                  <tbody>
+            <h3 className="mt-12 font-display text-xl font-semibold">Committees</h3>
+            <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-2">
+              {committees.map((committee) => (
+                <div key={committee.name} className="overflow-hidden rounded-2xl border border-line bg-white">
+                  <h4 className="border-b border-line px-4 py-3 font-display font-semibold sm:px-5">{committee.name}</h4>
+                  <ul className="divide-y divide-line">
                     {committee.members.map((member) => (
-                      <tr key={member.name} className="border-b border-line last:border-0">
-                        <td className="px-4 py-3 font-medium">{member.name}</td>
-                        <td className="px-4 py-3 text-muted">{member.category}</td>
-                        {member.designation && <td className="px-4 py-3">{member.designation}</td>}
-                      </tr>
+                      <li key={member.name} className="px-4 py-3 sm:px-5">
+                        <p className="font-medium">{member.name}</p>
+                        <p className="text-sm text-muted">
+                          {[member.designation, member.category].filter(Boolean).join(" · ")}
+                        </p>
+                      </li>
                     ))}
-                  </tbody>
-                </table>
-              </div>
-            ))}
-          </div>
+                  </ul>
+                </div>
+              ))}
+            </div>
 
-          <h3 className="mt-14 font-display text-xl font-semibold">Material Contract</h3>
-          <div className="mt-6">
-            <SimpleDocList docs={materialContractDocs} />
-          </div>
-        </div>
-      </section>
+            <h3 className="mt-12 font-display text-xl font-semibold">Material Contract</h3>
+            <div className="mt-4">
+              <SimpleDocList docs={materialContractDocs} />
+            </div>
+          </Section>
 
-      <section id="documents" aria-labelledby="documents-title" className="scroll-mt-40 bg-stone py-16 md:py-24">
-        <div className="container-page">
-          <h2 id="documents-title" className={sectionHeading}>
-            Financials and regulatory disclosures
-          </h2>
-          <p className="mt-3 max-w-2xl text-muted">Filter by category and year to find a specific filing.</p>
-          <div className="mt-8">
+          <Section id="documents" title="Financials and regulatory disclosures" intro="Open a category to see its documents, or filter by category and year to find a specific filing.">
             <DocumentLibrary categories={investorCategories} years={allInvestorYears} />
-          </div>
-        </div>
-      </section>
+          </Section>
 
-      <section id="csr" aria-labelledby="csr-title" className="scroll-mt-40 py-16 md:py-24">
-        <div className="container-page max-w-3xl">
-          <h2 id="csr-title" className={sectionHeading}>
-            Corporate Social Responsibility
-          </h2>
-          <div className="mt-6 space-y-4 leading-relaxed text-ink">
-            {csrParagraphs.map((paragraph) => (
-              <p key={paragraph.slice(0, 40)}>{paragraph}</p>
-            ))}
-          </div>
+          <Section id="csr" title="Corporate Social Responsibility">
+            <div className="max-w-[68ch] space-y-4 leading-relaxed text-ink">
+              {csrParagraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+              ))}
+            </div>
+          </Section>
         </div>
-      </section>
+      </div>
     </main>
   );
 }

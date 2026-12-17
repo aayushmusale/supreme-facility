@@ -2,6 +2,7 @@
 
 import { createContext, Suspense, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import * as THREE from "three";
+import "@/lib/three-console";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Lightformer, PerformanceMonitor, RoundedBox, useTexture } from "@react-three/drei";
 import { aboutTimeline, BUS_START_X, busX, sampleAboutCamera, smooth01 } from "@/lib/about/path";
@@ -67,7 +68,7 @@ function useMats() {
 
 /** The company's own wide logo, used as signage and bus livery. Colour space is set as it loads. */
 function useLogo() {
-  return useTexture("/sfm-sticky-logo-1.png", (t) => {
+  return useTexture("/sfm-sticky-logo-1.webp", (t) => {
     const tex = (Array.isArray(t) ? t[0] : t) as THREE.Texture;
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = 8;

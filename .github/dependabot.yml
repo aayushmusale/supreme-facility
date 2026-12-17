@@ -14,3 +14,10 @@ updates:
       # One PR for Next.js, React and their type and lint packages.
       framework:
         patterns: ["next", "eslint-config-next", "react", "react-dom", "@types/react", "@types/react-dom"]
+      # One PR for Tailwind and its build plugins, which must stay on the same version.
+      tailwind:
+        patterns: ["tailwindcss", "@tailwindcss/*"]
+    ignore:
+      # ESLint 10 is a major jump that eslint-config-next may not support yet. Revisit when Next.js adds support.
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]

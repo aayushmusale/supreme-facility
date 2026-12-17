@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "analyze": "next analyze"
+    "analyze": "next analyze",
+    "seo:audit": "node scripts/seo-audit.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

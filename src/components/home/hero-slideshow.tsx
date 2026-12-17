@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useReducedMotion } from "@/lib/motion/use-reduced-motion";
 
-const SLIDES = ["/ETS.jpeg", "/Hospitality.jpeg", "/ifm.jpg", "/meeting.jpg", "/supply_chain.jpg"];
+const SLIDES = ["/ETS.webp", "/Hospitality.webp", "/ifm.webp", "/meeting.webp", "/supply_chain.webp"];
 
 /** How long each photograph stays still, then how long the slide to the next one takes. */
 const HOLD_MS = 2000;

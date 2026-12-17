@@ -4,8 +4,10 @@ import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { SiteLoader } from "@/components/motion/site-loader";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { JsonLd } from "@/components/page/json-ld";
 import { company } from "@/content/site";
 import { allowIndexing } from "@/lib/seo";
+import { organizationSchema, websiteSchema } from "@/lib/structured-data";
 import "./globals.css";
 
 /**
@@ -38,11 +40,12 @@ const sans = Instrument_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL("https://supremefacility.com"),
   title: {
-    default: "Comprehensive Facility Management Services Company in India | Supreme Facility Management",
+    // Keyword first and short enough to show in full in a search result (about 60 characters).
+    default: "Facility Management Services in India | Supreme Facility Management",
     template: "%s | Supreme Facility Management",
   },
   description:
-    "Supreme Facility Management is your partner for integrated facility management, supply chain, employee transportation, corporate food and production support services across India.",
+    "Integrated facility management, supply chain, employee transportation, corporate food and production support services across India, since 1983.",
   openGraph: {
     type: "website",
     siteName: company.legalName,
@@ -52,6 +55,12 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
   // Staging is never indexed. Set ALLOW_INDEXING=true only in approved production.
   robots: allowIndexing ? { index: true, follow: true } : { index: false, follow: false },
+  // Search Console / Bing Webmaster ownership tags. Set GOOGLE_SITE_VERIFICATION and BING_SITE_VERIFICATION
+  // (the token only, not the whole tag) in the production environment. Left out when not set.
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } } : {}),
+  },
 };
 
 export const viewport: Viewport = {
@@ -75,6 +84,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteHeader />
         {children}
         <SiteFooter />
+        {/* Who the company is, once for the whole site. Pages point at it by id. */}
+        <JsonLd data={organizationSchema()} />
+        <JsonLd data={websiteSchema()} />
       </body>
     </html>
   );

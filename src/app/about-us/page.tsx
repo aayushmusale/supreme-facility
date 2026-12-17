@@ -3,7 +3,6 @@ import { Check } from "lucide-react";
 import { AboutSectionNav } from "@/components/about/section-nav";
 import { LeadershipGrid } from "@/components/about/leadership-grid";
 import { ClosingCta } from "@/components/home/closing-cta";
-import { JsonLd } from "@/components/page/json-ld";
 import { PageHero } from "@/components/page/page-hero";
 import { RelatedLinks } from "@/components/page/related-links";
 import {
@@ -17,8 +16,8 @@ import {
   values,
   whyChooseUs,
 } from "@/content/about";
-import { company, mainNav } from "@/content/site";
-import { pageMetadata, siteUrl } from "@/lib/seo";
+import { mainNav } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "About Us",
@@ -173,29 +172,6 @@ export default function AboutPage() {
 
       <RelatedLinks heading="More about Supreme" links={aboutLinks} />
       <ClosingCta />
-
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          name: company.legalName,
-          url: siteUrl,
-          logo: `${siteUrl}${company.logo}`,
-          foundingDate: "1983",
-          slogan: company.tagline,
-          telephone: company.phone.display,
-          email: company.email,
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: "Kohinoor World Tower T-3, 10th Floor, Office Nos. 1002 to 1005, Old Pune Mumbai Highway, Chinchwad East",
-            addressLocality: "Pune",
-            addressRegion: "Maharashtra",
-            postalCode: "411019",
-            addressCountry: "IN",
-          },
-          sameAs: company.socials.map((social) => social.href),
-        }}
-      />
     </main>
   );
 }

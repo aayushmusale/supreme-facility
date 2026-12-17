@@ -20,16 +20,16 @@ import { useRef } from "react";
  * site's `motion` package with next/image and the company's own sector photos. The page's existing
  * scroll setup is untouched, so no second smooth-scroll loop is added.
  */
-// Company photography from /public. (The files are .jpg on disk, except career.jpeg.)
+// Company photography from /public. The local image assets are WebP files.
 const photos = [
-  "/career.jpeg",
-  "/meeting.jpg",
-  "/working_in_office.jpg",
-  "/ets_bus.jpg",
-  "/supply_chain.jpg",
-  "/food_facility.jpg",
-  "/ifm.jpg",
-  "/logo.jpg",
+  "/career.webp",
+  "/meeting.webp",
+  "/working_in_office.webp",
+  "/ets_bus.webp",
+  "/supply_chain.webp",
+  "/food_facility.webp",
+  "/ifm.webp",
+  "/logo.webp",
 ];
 
 // The hero is several screens tall, so each column holds enough photos to cover it. Photos are

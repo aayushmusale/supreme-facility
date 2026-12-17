@@ -8,9 +8,10 @@ import { JsonLd } from "@/components/page/json-ld";
 import { PageHero } from "@/components/page/page-hero";
 import { RelatedLinks } from "@/components/page/related-links";
 import { allServicePages, getServicePage, getSiblingPages } from "@/content/pages";
-import { company, services } from "@/content/site";
+import { services } from "@/content/site";
 import { serviceValues } from "@/lib/enquiry-options";
-import { pageMetadata, siteUrl } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
+import { faqSchema, serviceSchema } from "@/lib/structured-data";
 
 /**
  * Root-level content pages, matching the live site's URLs (e.g. /supply-chain-solutions/).
@@ -90,19 +91,8 @@ export default async function ServiceDetailPage({ params }: Props) {
       <FaqList faqs={page.faqs} />
       <RelatedLinks heading={related.heading} links={related.links} />
       <ClosingCta heading={page.cta.heading} text={page.cta.text} buttonHref={page.ctaHref ?? enquiryHref} buttonLabel={page.ctaLabel} />
-      {!isCompanyPage && (
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "Service",
-            name: page.name,
-            description: page.seo.description,
-            url: `${siteUrl}${path}`,
-            areaServed: { "@type": "Country", name: "India" },
-            provider: { "@type": "Organization", name: company.legalName, url: siteUrl },
-          }}
-        />
-      )}
+      {!isCompanyPage && <JsonLd data={serviceSchema({ name: page.name, description: page.seo.description, path })} />}
+      {page.faqs.length > 0 && <JsonLd data={faqSchema(page.faqs)} />}
     </main>
   );
 }

@@ -326,7 +326,7 @@ export const servicePages: ServicePage[] = [
     },
     title: "Your reliable employee transportation partner",
     lead: "Efficient employee transportation solutions for smooth, safe daily commutes.",
-    heroImage: "/ETS.jpeg", // TEMPORARY
+    heroImage: "/ETS.webp", // TEMPORARY
     heroAlt: "Passenger bus on a road",
     intro: {
       heading: "Delivering excellence in employee transport",

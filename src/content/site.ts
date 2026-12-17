@@ -25,7 +25,7 @@ export const company = {
     "PCMC, Chinchwad East, Pune, Maharashtra 411019, India",
   ],
   brochure: "https://supremefacility.com/wp-content/uploads/2023/12/Corporate-Profile_V6-1.pdf",
-  logo: "/sfm-sticky-logo-1.png",
+  logo: "/sfm-sticky-logo-1.webp",
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/company/supreme-facility-management-pvt-ltd/" },
     { label: "Facebook", href: "https://www.facebook.com/supremefacilitymanagementpvtltd/" },
@@ -62,7 +62,7 @@ export const services = [
     href: "/integrated-facility-management/",
     summary:
       "Seamless workplace solutions driven by innovation, technology and expert resources. Our integrated approach keeps your facilities and services running efficiently and improves the experience of everyone who uses them.",
-    image: "/Engineer%20Operating%20HVAC%20Control%20Panel.png",
+    image: "/Engineer%20Operating%20HVAC%20Control%20Panel.webp",
     alt: "Supreme engineer in a hard hat checking an HVAC control panel with a tablet in a plant room",
     includes: [
       { label: "Hard services", href: "/hard-services/" },
@@ -78,7 +78,7 @@ export const services = [
     href: "/supply-chain-solutions/",
     summary:
       "Strategic solutions that simplify supply chain management, streamline processes and support sustainable growth.",
-    image: "/supply_chain.jpg",
+    image: "/supply_chain.webp",
     alt: "Supply chain and warehouse operations",
   },
   {
@@ -86,7 +86,7 @@ export const services = [
     href: "/employee-transportation-services/",
     summary:
       "Smooth, secure employee commutes through reliable transportation designed for your workforce's safety, well-being and productivity.",
-    image: "/Supreme%20Employee%20Shuttle%20at%20Chakan.png",
+    image: "/Supreme%20Employee%20Shuttle%20at%20Chakan.webp",
     alt: "Supreme employee shuttle bus carrying staff past the Chakan Industrial Area, Pune",
   },
   {
@@ -94,7 +94,7 @@ export const services = [
     href: "/corporate-food-solutions/",
     summary:
       "We manage your food and beverage services with precision, delivering nourishment and satisfaction to your workforce.",
-    image: "/Hospitality.jpeg",
+    image: "/Hospitality.webp",
     alt: "Corporate food and hospitality service",
   },
   {
@@ -102,7 +102,7 @@ export const services = [
     href: "/production-support-services/",
     summary:
       "Better manufacturing efficiency: we manage supporting operations on the floor so your business can focus on its core.",
-    image: "/Modern%20Indian%20Manufacturing%20Assembly%20Line.png",
+    image: "/Modern%20Indian%20Manufacturing%20Assembly%20Line.webp",
     alt: "Supreme team members working on a manufacturing assembly line",
   },
 ] as const;
@@ -169,18 +169,23 @@ export const mainNav: NavItem[] = [
 
 const wp = "https://supremefacility.com/wp-content/uploads";
 
+/**
+ * Home-page sector tiles. `href` is where a tile leads: the service page that best fits that sector, so a visitor
+ * lands on what they came for instead of the whole sector overview. Only Hospitality has a page of its own;
+ * change any `href` here to repoint a tile.
+ */
 export const sectors = [
-  { label: "IT/ITES", image: "/ITITES.png" },
-  { label: "Engineering", image: "/Engineering.png" },
+  { label: "IT/ITES", image: "/ITITES.webp", href: "/integrated-facility-management/" },
+  { label: "Engineering", image: "/Engineering.webp", href: "/production-support-services/" },
   // { label: "Automotive", image: `${wp}/2023/06/Automotive.jpg` },
   // { label: "Healthcare", image: `${wp}/2023/06/Healthcare.jpg` },
-  { label: "Hospitality", image: "/Hospitality.jpeg" },
-  { label: "Public Sector", image: "/Public%20Sector.png" },
+  { label: "Hospitality", image: "/Hospitality.webp", href: "/hospitality-management/" },
+  { label: "Public Sector", image: "/Public%20Sector.webp", href: "/integrated-facility-management/" },
   // { label: "Education", image: `${wp}/2023/06/Education.jpg` },
-  { label: "Logistics", image: "/Logistics.png" },
+  { label: "Logistics", image: "/Logistics.webp", href: "/supply-chain-solutions/" },
   // { label: "Retail", image: `${wp}/2023/06/Retail.jpg` },
-  { label: "E-Commerce", image: "/Ecommerce.png" },
-  { label: "Commercial Buildings", image: "/Commercial%20buildings.png" },
+  { label: "E-Commerce", image: "/Ecommerce.webp", href: "/supply-chain-solutions/" },
+  { label: "Commercial Buildings", image: "/Commercial%20buildings.webp", href: "/hard-services/" },
   // { label: "Corporate Parks", image: `${wp}/2023/06/Corporate-parks.jpg` },
 ] as const;
 
@@ -239,7 +244,7 @@ export const footerLinks: NavLink[] = [
 //     "PCMC, Chinchwad East, Pune, Maharashtra 411019, India",
 //   ],
 //   brochure: "https://supremefacility.com/wp-content/uploads/2023/12/Corporate-Profile_V6-1.pdf",
-//   logo: "/sfm-sticky-logo-1-removebg.png",
+//   logo: "/sfm-sticky-logo-1-removebg.webp",
 //   socials: [
 //     { label: "LinkedIn", href: "https://www.linkedin.com/company/supreme-facility-management-pvt-ltd/" },
 //     { label: "Facebook", href: "https://www.facebook.com/supremefacilitymanagementpvtltd/" },
@@ -301,7 +306,7 @@ export const footerLinks: NavLink[] = [
 //     summary:
 //       "Smooth, secure employee commutes through reliable transportation designed for your workforce's safety, well-being and productivity.",
 //     // image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1400&q=80", // TEMPORARY
-//     image: "/ETS.jpeg",
+//     image: "/ETS.webp",
 //     alt: "Passenger bus on a road",
 //   },
 //   {
@@ -310,7 +315,7 @@ export const footerLinks: NavLink[] = [
 //     summary:
 //       "We manage your food and beverage services with precision, delivering nourishment and satisfaction to your workforce.",
 //     // image: "https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&fit=crop&w=1400&q=80", // TEMPORARY
-//     image: "/CFS.jpeg",
+//     image: "/CFS.webp",
 //     alt: "Prepared meal served on a plate",
 //   },
 //   {

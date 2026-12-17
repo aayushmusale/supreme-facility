@@ -1,5 +1,4 @@
-import Image from "next/image";
-import { ArrowUpRight, PlayCircle } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { ClosingCta } from "@/components/home/closing-cta";
 import { PageHero } from "@/components/page/page-hero";
 import { engagementPosts, linkedinFollowUrl } from "@/content/resources";
@@ -7,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Employee Engagement",
-  description: "Celebrations, recognition, training and team moments from across Supreme Facility Management.",
+  description: "Celebrations, recognition, training and team moments from across Supreme Facility Management, and how we engage the people who run your sites.",
   path: "/employee-engagement/",
 });
 
@@ -28,31 +27,25 @@ export default function EmployeeEngagementPage() {
           </h2>
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {engagementPosts.map((post) => (
-              <li key={post.href}>
-                <a href={post.href} target="_blank" rel="noopener noreferrer" className="group block">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-line">
-                    <Image
-                      src={post.image}
-                      alt=""
-                      fill
-                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                    />
-                    {post.hasVideo && (
-                      <span aria-hidden className="absolute inset-0 flex items-center justify-center bg-oxblood/20">
-                        <PlayCircle className="size-12 text-white drop-shadow" strokeWidth={1.5} />
-                      </span>
-                    )}
-                  </div>
+              <li key={post.href} className="overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
+                <iframe
+                  src={post.embedUrl}
+                  title={`LinkedIn post: ${post.title}`}
+                  className="block h-[640px] w-full border-0"
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+                <div className="px-5 pb-5">
                   <p className="mt-4 text-sm font-medium text-brand-700">{post.tag}</p>
-                  <h3 className="mt-1 font-display text-lg leading-snug font-semibold group-hover:text-brand-700">{post.title}</h3>
+                  <h3 className="mt-1 font-display text-lg leading-snug font-semibold">{post.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{post.summary}</p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-brand-700">
-                    View on LinkedIn
+                  <a href={post.href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-brand-700 hover:text-brand-800">
+                    Open post on LinkedIn
                     <ArrowUpRight aria-hidden className="size-3.5" />
                     <span className="sr-only"> (opens in a new tab)</span>
-                  </span>
-                </a>
+                  </a>
+                </div>
               </li>
             ))}
           </ul>

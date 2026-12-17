@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
 import * as THREE from "three";
+import "@/lib/three-console";
 import { sampleCamera } from "@/lib/day/camera-path";
 import { QUALITY_SETTINGS, type Quality } from "@/lib/day/quality";
 import { DAY_STOPS } from "@/lib/day/stops";

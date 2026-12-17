@@ -26,7 +26,7 @@ export function SectorExpand() {
             onMouseEnter={() => setActive(i)}
           >
             <Link
-              href="/sectors/"
+              href={sector.href}
               aria-label={sector.label}
               onFocus={() => setActive(i)}
               onClick={(e) => {

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, type RefObject } from "react";
 import * as THREE from "three";
+import "@/lib/three-console";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Instance, Instances, PerspectiveCamera } from "@react-three/drei";
 import { gsap, useGSAP } from "@/lib/motion/gsap";

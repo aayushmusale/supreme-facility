@@ -26,7 +26,7 @@ export function SectorGrid({ linked = true }: { linked?: boolean }) {
         return (
           <li key={sector.label}>
             {linked ? (
-              <Link href="/sectors/" className={tileClass}>
+              <Link href={sector.href} className={tileClass}>
                 {tile}
               </Link>
             ) : (

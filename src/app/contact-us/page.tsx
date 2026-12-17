@@ -1,11 +1,13 @@
 import { MapPin } from "lucide-react";
 import { Channels } from "@/components/contact/channels";
 import { EnquiryForm } from "@/components/forms/enquiry-form";
+import { JsonLd } from "@/components/page/json-ld";
 import { PageHero } from "@/components/page/page-hero";
 import { mapsUrl, otherOffices } from "@/content/contact";
 import { company } from "@/content/site";
 import { serviceValues } from "@/lib/enquiry-options";
 import { pageMetadata } from "@/lib/seo";
+import { contactPageSchema } from "@/lib/structured-data";
 
 export const metadata = pageMetadata({
   title: "Contact Us",
@@ -34,7 +36,7 @@ export default async function ContactPage({ searchParams }: Props) {
         title="Let's talk about your sites"
         lead="Book an appointment by visiting or calling us, or send an enquiry and the right team will contact you."
         showActions={false}
-        image="/contact-us-bg.jpg"
+        image="/contact-us-bg.webp"
         imageAlt=""
         overlay="side"
       />
@@ -90,6 +92,7 @@ export default async function ContactPage({ searchParams }: Props) {
           </div>
         </div>
       </section>
+      <JsonLd data={contactPageSchema()} />
     </main>
   );
 }

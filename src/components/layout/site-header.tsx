@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -142,7 +142,7 @@ export function SiteHeader() {
           className="flex min-w-0 shrink items-center gap-2.5 sm:gap-3"
           aria-label={`${company.shortName} home, since 1983`}
         >
-          <Image src="/logo-removebg-preview.png" alt="" width={423} height={590} priority className="h-11 w-auto shrink-0" />
+          <Image src="/logo-removebg-preview.webp" alt="" width={423} height={590} priority className="h-11 w-auto shrink-0" />
           <span className="flex min-w-0 flex-col leading-none">
             <span className="font-display text-[0.68rem] tracking-[0] min-[360px]:text-[0.72rem] font-bold tracking-[0.02em] whitespace-nowrap max-[359px]:whitespace-normal max-[359px]:leading-[1.15] text-brand-700 uppercase sm:text-[0.95rem] lg:text-[0.68rem] xl:text-[1.1rem]">
               Supreme Facility Management

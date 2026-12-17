@@ -39,6 +39,7 @@ Copy `.env.example` to `.env.local`. Never commit real values; `.env*` files are
 | Variable            | Values            | Meaning                                                                                                |
 | ------------------- | ----------------- | ------------------------------------------------------------------------------------------------------ |
 | `ALLOW_INDEXING`    | `true` / `false`  | Lets search engines index the site. Keep `false` everywhere except approved production.                |
+| `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION` | token | Search Console / Bing Webmaster ownership tokens (token only). Optional; the tag is left out when empty. |
 | `ENQUIRY_DELIVERY`  | `mock`            | Development only: the enquiry form logs a redacted summary. In production, delivery fails safely until a real destination is configured. |
 
 Add any new secret as a server-only variable. Only names starting with `NEXT_PUBLIC_` reach the browser.
