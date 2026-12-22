@@ -1,4 +1,5 @@
-import type { BlogPost } from "@/content/blogs";
+import type { JobPost } from "@/lib/careers/jobs";
+import type { Post } from "@/lib/blog/posts";
 import { company } from "@/content/site";
 import type { Faq } from "@/content/services";
 import { siteUrl } from "./seo";
@@ -97,7 +98,7 @@ export function faqSchema(faqs: Faq[]) {
 }
 
 /** One blog article. The author is the company, as the articles are published under its name. */
-export function blogPostingSchema(post: BlogPost) {
+export function blogPostingSchema(post: Pick<Post, "slug" | "title" | "excerpt" | "date">) {
   const url = `${siteUrl}/blogs/${post.slug}/`;
   return {
     "@context": context,
@@ -126,5 +127,27 @@ export function contactPageSchema() {
     name: `Contact ${company.shortName}`,
     isPartOf: { "@id": websiteId },
     about: { "@id": organizationId },
+  };
+}
+
+/** Google for Jobs listing. States only what the job post itself says. */
+export function jobPostingSchema(job: JobPost) {
+  const employmentType = { "full-time": "FULL_TIME", "part-time": "PART_TIME", contract: "CONTRACTOR", internship: "INTERN" }[job.jobType];
+  const description = [job.summary, ...job.details.map((block) => `${block.heading}: ${block.items.join("; ")}`)].join("\n");
+  return {
+    "@context": context,
+    "@type": "JobPosting",
+    title: job.title,
+    description,
+    ...(job.postedOn ? { datePosted: job.postedOn.slice(0, 10) } : {}),
+    ...(job.closesOn ? { validThrough: job.closesOn } : {}),
+    employmentType,
+    directApply: true,
+    url: `${siteUrl}/careers/${job.slug}/`,
+    hiringOrganization: { "@id": organizationId, "@type": "Organization", name: company.legalName },
+    jobLocation: {
+      "@type": "Place",
+      address: { "@type": "PostalAddress", addressLocality: job.city, addressCountry: "IN" },
+    },
   };
 }

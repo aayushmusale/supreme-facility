@@ -2,19 +2,23 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/page/json-ld";
 import { PageHero } from "@/components/page/page-hero";
-import { blogPosts } from "@/content/blogs";
+import { RichText } from "@payloadcms/richtext-lexical/react";
+import { getPost, getPosts } from "@/lib/blog/posts";
 import { pageMetadata } from "@/lib/seo";
 import { blogPostingSchema } from "@/lib/structured-data";
 
 type BlogRouteProps = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return blogPosts.map(({ slug }) => ({ slug }));
+/** Posts published in the CMS get a page on first visit; the CMS also refreshes them when edited. */
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  return (await getPosts()).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: BlogRouteProps) {
   const { slug } = await params;
-  const post = blogPosts.find((item) => item.slug === slug);
+  const post = await getPost(slug);
   if (!post) return {};
 
   return pageMetadata({
@@ -26,7 +30,7 @@ export async function generateMetadata({ params }: BlogRouteProps) {
 
 export default async function BlogArticlePage({ params }: BlogRouteProps) {
   const { slug } = await params;
-  const post = blogPosts.find((item) => item.slug === slug);
+  const post = await getPost(slug);
   if (!post) notFound();
 
   return (
@@ -49,14 +53,23 @@ export default async function BlogArticlePage({ params }: BlogRouteProps) {
               <time dateTime={post.date}>{post.dateLabel}</time>
             </p>
             <div className="space-y-8 text-base leading-8 text-ink">
-              {post.sections.map((section, index) => (
-                <section key={`${post.slug}-${index}`}>
-                  {section.heading && <h2 className="mb-3 font-display text-2xl font-semibold leading-tight">{section.heading}</h2>}
-                  <div className="space-y-4">
-                    {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                  </div>
-                </section>
-              ))}
+              {post.body.kind === "rich" ? (
+                <RichText
+                  data={post.body.data}
+                  className="space-y-4 [&_a]:text-brand-700 [&_a]:underline [&_h2]:mt-8 [&_h2]:mb-3 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:leading-tight [&_h3]:mt-6 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-semibold [&_li]:ml-5 [&_ol]:list-decimal [&_ul]:list-disc"
+                />
+              ) : (
+                post.body.sections.map((section, index) => (
+                  <section key={`${post.slug}-${index}`}>
+                    {section.heading && <h2 className="mb-3 font-display text-2xl font-semibold leading-tight">{section.heading}</h2>}
+                    <div className="space-y-4">
+                      {section.paragraphs.map((paragraph) => (
+                        <p key={paragraph}>{paragraph}</p>
+                      ))}
+                    </div>
+                  </section>
+                ))
+              )}
             </div>
             <div className="mt-10 border-t border-line pt-6">
               <Link href="/blogs/" className="font-medium text-brand-700 underline underline-offset-4 hover:text-brand-800">

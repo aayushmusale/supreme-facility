@@ -1,6 +1,6 @@
 "use client";
 
-import "./globals.css";
+import "./(site)/globals.css";
 
 /**
  * Last-resort fallback for errors in the root layout itself. It replaces the whole document,

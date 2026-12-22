@@ -111,7 +111,7 @@ export function WhyChooseUs() {
               </div>
 
               {/* 4 and 5: the Supreme staff bus, a static transparent render in front of everything. On desktop it pops out past the lower edge and slightly past the right edge; below that it stays inside the card. */}
-              <div className="pointer-events-none absolute right-2 bottom-3 z-20 w-[17rem] animate-rise transition-transform duration-700 group-hover:-translate-y-1 group-hover:scale-[1.03] md:right-6 md:bottom-4 md:w-[22rem] lg:right-0 lg:-bottom-10 lg:w-[18.5rem]">
+              {/* <div className="pointer-events-none absolute right-2 bottom-3 z-20 w-[17rem] animate-rise transition-transform duration-700 group-hover:-translate-y-1 group-hover:scale-[1.03] md:right-6 md:bottom-4 md:w-[22rem] lg:right-0 lg:-bottom-10 lg:w-[18.5rem]">
                 <Image
                   src="/Supreme%20Employee%20Shuttle%20at%20Chakan.webp"
                   alt="A Supreme employee transportation bus, cream and blue, with SUPREME on the front"
@@ -120,7 +120,7 @@ export function WhyChooseUs() {
                   sizes="(min-width: 768px) 22rem, 17rem"
                   className="h-auto w-full"
                 />
-              </div>
+              </div> */}
             </article>
           </Reveal>
 

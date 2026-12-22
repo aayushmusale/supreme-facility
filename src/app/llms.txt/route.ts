@@ -1,14 +1,15 @@
-import { blogPosts } from "@/content/blogs";
+import { getPosts } from "@/lib/blog/posts";
 import { company, services } from "@/content/site";
 import { siteUrl } from "@/lib/seo";
 
 /**
  * /llms.txt: a plain-text summary of the site for AI answer engines (an emerging convention, see llmstxt.org).
- * Built from the same content as the pages, so it cannot drift from what the site says. Static at build time.
+ * Built from the same content as the pages, so it cannot drift from what the site says. Rebuilt hourly and when the CMS publishes content.
  */
-export const dynamic = "force-static";
+export const revalidate = 3600;
 
-export function GET() {
+export async function GET() {
+  const posts = await getPosts().catch(() => []);
   const lines = [
     `# ${company.legalName}`,
     "",
@@ -25,7 +26,7 @@ export function GET() {
     `- [Contact us](${siteUrl}/contact-us/): phone ${company.phone.display}, email ${company.email}`,
     "",
     "## Articles",
-    ...blogPosts.map((post) => `- [${post.title}](${siteUrl}/blogs/${post.slug}/): ${post.excerpt}`),
+    ...posts.map((post) => `- [${post.title}](${siteUrl}/blogs/${post.slug}/): ${post.excerpt}`),
     "",
   ];
 

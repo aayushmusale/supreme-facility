@@ -1,8 +1,9 @@
 import { ClosingCta } from "@/components/home/closing-cta";
-import { RoleBoard } from "@/components/careers/role-board";
+import { JobBoard } from "@/components/careers/job-board";
 import { WhyJoin } from "@/components/careers/why-join";
 import { PageHero } from "@/components/page/page-hero";
-import { careersEmail, careersIntro, visibleJobs } from "@/content/careers";
+import { careersEmail, careersIntro } from "@/content/careers";
+import { getJobs } from "@/lib/careers/jobs";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -11,8 +12,11 @@ export const metadata = pageMetadata({
   path: "/careers/",
 });
 
-export default function CareersPage() {
-  const openings = visibleJobs();
+/** Rebuilt by the CMS whenever a job is published, edited or deleted; the hourly refresh is a safety net. */
+export const revalidate = 3600;
+
+export default async function CareersPage() {
+  const openings = await getJobs();
 
   return (
     <main id="main-content">
@@ -27,7 +31,7 @@ export default function CareersPage() {
 
       <WhyJoin paragraphs={careersIntro} />
 
-      <RoleBoard jobs={openings} email={careersEmail} />
+      <JobBoard jobs={openings} email={careersEmail} />
 
       <ClosingCta
         heading="Life at Supreme"

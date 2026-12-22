@@ -19,16 +19,16 @@ cp .env.example .env.local   # then edit as needed (see below)
 npm run dev                  # http://localhost:3000
 ```
 
-| Command                | What it does                                            |
-| ---------------------- | ------------------------------------------------------- |
-| `npm run dev`          | Development server with hot reload                      |
+| Command                | What it does                                           |
+| ---------------------- | ------------------------------------------------------ |
+| `npm run dev`          | Development server with hot reload                     |
 | `npm run build`        | Production build (run this before every push)          |
-| `npm run start`        | Serve the production build                              |
-| `npm run lint`         | ESLint                                                  |
-| `npm run typecheck`    | TypeScript check, no output files                       |
-| `npm run format`       | Format the code with Prettier                           |
-| `npm run format:check` | Report files that are not formatted                     |
-| `npm run analyze`      | Open the bundle analyzer to see what makes pages heavy  |
+| `npm run start`        | Serve the production build                             |
+| `npm run lint`         | ESLint                                                 |
+| `npm run typecheck`    | TypeScript check, no output files                      |
+| `npm run format`       | Format the code with Prettier                          |
+| `npm run format:check` | Report files that are not formatted                    |
+| `npm run analyze`      | Open the bundle analyzer to see what makes pages heavy |
 
 Always check the real thing with `npm run build && npm run start`: the development server can show stale styles.
 
@@ -36,11 +36,11 @@ Always check the real thing with `npm run build && npm run start`: the developme
 
 Copy `.env.example` to `.env.local`. Never commit real values; `.env*` files are git-ignored except the example.
 
-| Variable            | Values            | Meaning                                                                                                |
-| ------------------- | ----------------- | ------------------------------------------------------------------------------------------------------ |
-| `ALLOW_INDEXING`    | `true` / `false`  | Lets search engines index the site. Keep `false` everywhere except approved production.                |
-| `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION` | token | Search Console / Bing Webmaster ownership tokens (token only). Optional; the tag is left out when empty. |
-| `ENQUIRY_DELIVERY`  | `mock`            | Development only: the enquiry form logs a redacted summary. In production, delivery fails safely until a real destination is configured. |
+| Variable                                              | Values           | Meaning                                                                                                                                  |
+| ----------------------------------------------------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `ALLOW_INDEXING`                                      | `true` / `false` | Lets search engines index the site. Keep `false` everywhere except approved production.                                                  |
+| `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION` | token            | Search Console / Bing Webmaster ownership tokens (token only). Optional; the tag is left out when empty.                                 |
+| `ENQUIRY_DELIVERY`                                    | `mock`           | Development only: the enquiry form logs a redacted summary. In production, delivery fails safely until a real destination is configured. |
 
 Add any new secret as a server-only variable. Only names starting with `NEXT_PUBLIC_` reach the browser.
 
@@ -85,3 +85,45 @@ Hosting is not decided yet. Any host that runs Next.js works. In general:
 
 The About section (3D tour) is in `src/components/home/company-intro.tsx`. To return to the older split layout, change
 one import in `src/app/page.tsx` as described in the comment there.
+
+## CMS: jobs, applications and blog (Payload)
+
+Jobs, job applications and blog articles are managed in a Payload CMS that runs inside this app. The admin is at
+`/admin`; HR and editors sign in there. It needs a Postgres database (Neon) and, in production, S3-compatible
+storage for resumes.
+
+**What each person does**
+
+| Task                              | Where in `/admin`                                       |
+| --------------------------------- | ------------------------------------------------------- |
+| Post, edit, close or delete a job | Careers → Jobs (Save draft, Publish, Unpublish, Delete) |
+| See who applied, download resumes | Careers → Applications (set status, add notes)          |
+| Write or edit a blog article      | Blog → Blog posts                                       |
+| Add another admin                 | Admin → Users                                           |
+
+A change appears on the website within seconds of Publish. Only published items are public. A job with a
+"closes on" date leaves the site by itself after that day.
+
+**First-time setup**
+
+1. Create the Neon database and copy its pooled connection string. Set `DATABASE_URI`, `PAYLOAD_SECRET` (a long
+   random string) and the `S3_*` and `SMTP_*` values from `.env.example` in Vercel and in `.env.local`.
+2. Create the tables: `npm run cms:migrate`. (Run it again whenever a new migration is added.)
+3. Open `/admin` and create the first user. The first account created becomes the administrator; nobody can register
+   after that.
+4. Optional, once: `npm run cms:seed` copies the current jobs (as drafts) and articles (as drafts) from
+   `src/content` into the CMS, so editors start with real content. Add `-- --publish` to `cms:seed:posts` or
+   `cms:seed:jobs` to publish straight away.
+
+**Changing the data model** (a new field, for example): edit the collection in `src/collections/`, then
+`npm run cms:migrate:create -- <name>`, commit the new file in `src/migrations/`, and run `npm run cms:migrate`
+against each database. Then `npm run cms:types`.
+
+**Notes**
+
+- Job domains, types and experience bands are fixed lists in `src/content/job-options.ts`.
+- Resumes are private: only signed-in admins can open them, through the CMS, never from a public link. The apply
+  form accepts PDF, DOC and DOCX up to 4 MB (Vercel's request limit is 4.5 MB).
+- Without `SMTP_HOST`, "new application" emails are only printed in the server log.
+- The CMS commands run on plain Node (`--disable-transpile`) because the default TypeScript loader crashes on this
+  Node version. That is why files the CMS loads use explicit `.ts` import paths.

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { withPayload } from "@payloadcms/next/withPayload";
 
 const isDev = process.env.NODE_ENV !== "production";
 
@@ -63,6 +64,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
   experimental: {
+    // Resume uploads travel through a server action. Vercel itself rejects bodies over 4.5 MB, so 5 MB is the ceiling.
+    serverActions: { bodySizeLimit: "5mb" },
     // Set by `next upgrade --agent=security`: keeps the build reminding about security advisories.
     agentUpgrade: "security",
   },
@@ -87,7 +90,7 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withPayload(nextConfig, { devBundleServerPackages: false });
 
 
 

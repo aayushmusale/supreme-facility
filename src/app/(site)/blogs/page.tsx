@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ClosingCta } from "@/components/home/closing-cta";
 import { PageHero } from "@/components/page/page-hero";
-import { blogPosts } from "@/content/blogs";
+import { getPosts } from "@/lib/blog/posts";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -11,7 +11,11 @@ export const metadata = pageMetadata({
   path: "/blogs/",
 });
 
-export default function BlogsPage() {
+/** Refreshed by the CMS when a post is published, edited or deleted; the hourly refresh is a safety net. */
+export const revalidate = 3600;
+
+export default async function BlogsPage() {
+  const blogPosts = await getPosts();
   return (
     <main id="main-content">
       <PageHero
@@ -44,7 +48,6 @@ export default function BlogsPage() {
           </ul>
 
           <p className="mt-12 text-muted">
-            Showing 10 featured articles.{" "}
             <Link href="/contact-us/#enquiry" className="font-medium text-brand-700 underline underline-offset-4">
               Contact us
             </Link>{" "}

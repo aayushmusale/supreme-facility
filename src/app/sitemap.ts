@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
-import { blogPosts } from "@/content/blogs";
+import { getPosts } from "@/lib/blog/posts";
 import { allServicePages } from "@/content/pages";
+import { getJobs } from "@/lib/careers/jobs";
 import { siteUrl } from "@/lib/seo";
 
 /**
@@ -8,7 +9,10 @@ import { siteUrl } from "@/lib/seo";
  * Only blog posts carry a lastModified, because their publish date is real data.
  * Other pages leave it out rather than claim a date that changes on every build.
  */
-export default function sitemap(): MetadataRoute.Sitemap {
+/** Rebuilt hourly, and straight away when the CMS publishes or removes a job or article. */
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages = [
     "/",
     "/about-us/",
@@ -22,10 +26,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...allServicePages.map((page) => `/${page.slug}/`),
   ].map((path) => ({ url: `${siteUrl}${path}` }));
 
-  const posts = blogPosts.map((post) => ({
-    url: `${siteUrl}/blogs/${post.slug}/`,
-    lastModified: post.date,
-  }));
+  const posts = await getPosts()
+    .then((list) => list.map((post) => ({ url: `${siteUrl}/blogs/${post.slug}/`, lastModified: post.date })))
+    .catch(() => []);
 
-  return [...pages, ...posts];
+  // A database outage must not break the whole sitemap, so job pages are left out if they cannot be read.
+  const jobs = await getJobs()
+    .then((list) => list.map((job) => ({ url: `${siteUrl}/careers/${job.slug}/`, lastModified: job.postedOn })))
+    .catch(() => []);
+
+  return [...pages, ...posts, ...jobs];
 }

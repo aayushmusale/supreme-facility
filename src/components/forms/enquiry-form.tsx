@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect, useRef, type ReactNode } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
-import { submitEnquiry } from "@/app/contact-us/actions";
+import { submitEnquiry } from "@/app/(site)/contact-us/actions";
 import { ServicePicker } from "@/components/contact/service-picker";
 import type { EnquiryField, EnquiryState } from "@/lib/enquiry-schema";
 import { cn } from "@/lib/utils";
@@ -47,15 +47,16 @@ function Field({ name, label, required, error, hint, children }: FieldProps) {
 
 export function EnquiryForm({ defaultService }: { defaultService?: string }) {
   const [state, formAction, pending] = useActionState(submitEnquiry, initialState);
-  const startedAtRef = useRef<HTMLInputElement>(null);
+  // When the page became interactive, for the "submitted too fast" bot check. Added to the form data at submit
+  // time, because React clears uncontrolled fields after every action and would blank a hidden input.
+  const loadedAt = useRef(0);
   const summaryRef = useRef<HTMLDivElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
   const errors = state.errors ?? {};
   const values = state.values ?? {};
 
   useEffect(() => {
-    // Timestamp for the "submitted too fast" bot check. Set once after hydration.
-    if (startedAtRef.current && !startedAtRef.current.value) startedAtRef.current.value = String(Date.now());
+    loadedAt.current = Date.now();
   }, []);
 
   useEffect(() => {
@@ -78,7 +79,12 @@ export function EnquiryForm({ defaultService }: { defaultService?: string }) {
   const errorEntries = Object.entries(errors) as [EnquiryField, string][];
 
   return (
-    <form action={formAction} noValidate className="rounded-3xl border border-line bg-white p-6 sm:p-8 md:p-10">
+    <form
+      action={(formData) => {
+        formData.set("startedAt", String(loadedAt.current));
+        return formAction(formData);
+      }}
+      noValidate className="rounded-3xl border border-line bg-white p-6 sm:p-8 md:p-10">
       {state.status === "error" && (
         <div
           ref={summaryRef}
@@ -106,7 +112,6 @@ export function EnquiryForm({ defaultService }: { defaultService?: string }) {
         <label htmlFor="enquiry-website">Website</label>
         <input id="enquiry-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
-      <input ref={startedAtRef} type="hidden" name="startedAt" defaultValue="" />
 
       <div className="grid gap-6 sm:grid-cols-2">
         <Field name="name" label="Full name" required error={errors.name}>
